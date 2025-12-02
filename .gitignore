@@ -1,0 +1,31 @@
+@'
+# Visual Studio / build artifacts
+.vs/
+bin/
+obj/
+Debug/
+Release/
+*.suo
+*.user
+*.pdb
+*.cache
+
+# JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet / packages
+*.nupkg
+packages/
+
+# Temporary / db
+*.log
+*.db
+*.sqlite
+'@ | Out-File -FilePath .gitignore -Encoding utf8
