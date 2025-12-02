@@ -3,6 +3,8 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdbool.h>
+// yyq
+#include "sales.h" 
 #pragma warning(disable:4996)
 
 //constant for staff module
@@ -92,6 +94,8 @@ struct Item {
 	int numItems;
 };
 
+// UNCOMMENT YYQ
+/* 
 typedef struct {
 	int salesId;
 	char salesName[MAX_NAME_LENGTH];
@@ -103,6 +107,7 @@ typedef struct {
 	double price;
 	struct Item item;  // Nested structure
 } Sales;
+*/
 
 
 //definition of structure (stock)
@@ -1743,6 +1748,8 @@ void salesMain() {
 	} while (choice != 7);
 
 }
+// UNCOMMENT yyq
+/*
 
 //Sales - display function
 void displaySalesOrders() {
@@ -1773,6 +1780,7 @@ void displaySalesOrders() {
 	}
 
 }
+
 
 //Sales - add function
 void addSalesOrder() {
@@ -1819,6 +1827,7 @@ void addSalesOrder() {
 
 	printf("Enter the number of items (Number only): ");
 	scanf("%d", &n);
+	scanf("%d", &n);
 	rewind(stdin);
 
 	for (i = 0; i < n; i++) {
@@ -1848,6 +1857,9 @@ void addSalesOrder() {
 	fclose(addtxt);
 	printf("\nSales order added successfully.\n");
 }
+
+
+
 
 //Sales - edit function
 void editSalesOrder() {
@@ -2074,6 +2086,120 @@ void salesReport() {
 	fclose(reporttxt);
 }
 
+*/
+
+
+// NEW yyq
+void addSalesOrder() {
+	Sales s;
+	memset(&s, 0, sizeof(s));
+	rewind(stdin);
+	boundary_collect_sale(&s);                   /* gather input via boundary */
+	if (sales_add_order(&s) == 0)                /* append via sales_repo.c */
+		printf("\nSales order added successfully.\n");
+	else
+		printf("\nError: could not add sales order.\n");
+}
+
+// NEW yyq
+void displaySalesOrders() {
+	Sales arr[NUM_OF_SALES];
+	int n = sales_load_all(arr, NUM_OF_SALES);  /* reads sales.txt via sales_repo.c */
+	boundary_print_sales(arr, n);               /* prints via sales_boundary.c */
+}
+
+// NEW yyq
+void editSalesOrder() {
+	int salesId;
+	printf("Enter the Sales ID to edit (Exp:1) : ");
+	scanf("%d", &salesId);
+	rewind(stdin);
+
+	Sales arr[NUM_OF_SALES];
+	int n = sales_load_all(arr, NUM_OF_SALES);
+	if (n == 0) {
+		printf("No sales orders found.\n");
+		return;
+	}
+
+	int idx = -1;
+	for (int i = 0; i < n; ++i) {
+		if (arr[i].salesId == salesId) { idx = i; break; }
+	}
+	if (idx == -1) {
+		printf("Sales ID not found.\n");
+		return;
+	}
+
+	printf("Editing Sales ID %d. Enter new details (will overwrite existing record):\n", salesId);
+	Sales updated;
+	memset(&updated, 0, sizeof(updated));
+	updated.salesId = salesId;   /* keep same id or allow user to change */
+	rewind(stdin);
+	boundary_collect_sale(&updated);
+
+	if (sales_update_order_by_index(idx, &updated) == 0) {
+		printf("Changes saved successfully!\n");
+	}
+	else {
+		printf("Error saving changes.\n");
+	}
+}
+
+// NEW yyq
+void deleteSalesOrder() {
+	int salesId;
+	printf("Enter the Sales ID to delete: ");
+	scanf("%d", &salesId);
+	rewind(stdin);
+
+	if (sales_delete_by_id(salesId) == 0) {
+		printf("Sales ID %d deleted.\n", salesId);
+	}
+	else {
+		printf("Sales ID not found or error.\n");
+	}
+}
+
+// NEW yyq
+void searchSalesOrder() {
+	int salesId;
+	printf("Enter the Sales ID to search: ");
+	scanf("%d", &salesId);
+	rewind(stdin);
+
+	Sales arr[NUM_OF_SALES];
+	int n = sales_load_all(arr, NUM_OF_SALES);
+	int found = 0;
+	for (int i = 0; i < n; ++i) {
+		if (arr[i].salesId == salesId) {
+			printf("Sales ID %d found.\n", salesId);
+			printf("Sales Name: %s\n", arr[i].salesName);
+			printf("Sales Description: %s\n", arr[i].salesDescription);
+			printf("Sales Amount: %d\n", arr[i].salesAmount);
+			printf("Payment Method: %s\n", arr[i].paymentMethod);
+			printf("Shipping Info: %s\n", arr[i].shippingInfo);
+			printf("Sales Payment: %.2lf\n", arr[i].salesPayment);
+			found = 1;
+			break;
+		}
+	}
+	if (!found) printf("Sales ID not found.\n");
+}
+
+// NEW yyq
+void salesReport() {
+	Sales arr[NUM_OF_SALES];
+	int n = sales_load_all(arr, NUM_OF_SALES);
+	if (n == 0) {
+		printf("No sales orders found.\n");
+		return;
+	}
+
+	boundary_print_sales(arr, n);  /* prints rows */
+	double total = sales_total_payment(arr, n);
+	printf("\nTotal Sales Payment: $%.2lf\n", total);
+}
 
 
 //Stock Main  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
