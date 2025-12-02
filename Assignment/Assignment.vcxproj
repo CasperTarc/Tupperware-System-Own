@@ -140,6 +140,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Assignment.c" />
+    <ClCompile Include="sales_boundary.c" />
+    <ClCompile Include="sales_repo.c" />
+    <ClCompile Include="sales_service.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="sales.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

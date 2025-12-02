@@ -18,5 +18,19 @@
     <ClCompile Include="Assignment.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="sales_repo.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sales_boundary.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sales_service.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="sales.h">
+      <Filter>Header Files\Resource Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
