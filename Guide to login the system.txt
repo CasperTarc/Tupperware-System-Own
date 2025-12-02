@@ -1,0 +1,6 @@
+To login to the Tupperware System, this are the sample account of staff
+
+Staff ID : 2206839
+Password : abc123
+
+Please login with this id and password to run the system/program. Thank you ~
